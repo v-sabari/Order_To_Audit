@@ -1,4 +1,8 @@
 package com.sabari.orderaudit.repository;
 
-public interface ItemRepository {
+import com.sabari.orderaudit.entity.Item;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ItemRepository extends JpaRepository<Item, Long>{
+    boolean existsByCode(String code);
 }
