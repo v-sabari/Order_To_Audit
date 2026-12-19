@@ -35,6 +35,7 @@ public class AuthController {
     }
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request){
+        System.out.println("LOGIN CONTROLLER CALLED");
         AppUser user = repository.findByUsername(request.username())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials"));
 

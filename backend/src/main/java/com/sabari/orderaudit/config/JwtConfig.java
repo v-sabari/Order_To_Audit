@@ -16,11 +16,20 @@ import java.nio.charset.StandardCharsets;
 @Configuration
 public class JwtConfig {
 
+
     @Bean
     SecretKey jwtKey(@Value("${jwt.secret}") String secret) {
-        return new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
-        // secret text ah bytes aakki, HS256 ku oru key object aakkum
+        byte[] keyBytes = secret.getBytes(StandardCharsets.UTF_8);
+
+        if (keyBytes.length < 32) {
+            throw new IllegalStateException(
+                    "JWT secret must contain at least 32 bytes"
+            );
+        }
+
+        return new SecretKeySpec(keyBytes, "HmacSHA256");
     }
+
 
     @Bean
     JwtEncoder jwtEncoder(SecretKey jwtKey) {
